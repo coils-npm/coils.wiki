@@ -107,4 +107,9 @@ Shop.associate = function(models) {
   this.belongsTo(models.User)
 };
 ```
+if you do like top, you can use like this
+```
+let shop = await Shop.find(1)
+let user = await shop.getUser()
+```
 
