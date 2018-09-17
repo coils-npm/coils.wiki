@@ -45,6 +45,24 @@ module.exports = {
   }
 };
 ```
+if you set `encode` or `index`, you can change the file, eg:
+```
+return queryInterface.createTable('Shops', {
+      ...,
+      updated_at: {
+        allowNull: false,
+        type: Sequelize.DATE
+      }
+    }, {
+	    charset: 'utf8mb4',
+	    collate: 'utf8mb4_general_ci'
+    }).then(() => queryInterface.addIndex('Shops', ['name'], {
+		    indicesType: 'UNIQUE'
+		    // indexName: 'composite_index'
+	    }
+    ));
+```
+more info, please check [sequelize migration](http://docs.sequelizejs.com/manual/tutorial/migrations.html)
 ### `app/models/Shop.js`
 ```
 let ApplicationRecord = require('./ApplicationRecord')
