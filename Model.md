@@ -89,7 +89,7 @@ module.exports = (sequelize, DataTypes) => {
   return Shop;
 };
 ```
-if you want define [associations)(http://docs.sequelizejs.com/manual/tutorial/associations.html), eg:
+if you want define [associations](http://docs.sequelizejs.com/manual/tutorial/associations.html), eg:
 ```
 Shop.associate = function(models) {
   // associations can be defined here
