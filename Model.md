@@ -1,4 +1,7 @@
 ```
+$ coils generate model User username:string
+```
+```
 $ coils generate model Shop name:string,desc:text
 // or
 $ coils generate model Shop name:string desc:text
@@ -49,6 +52,14 @@ if you set `encode` or `index`, you can change the file, eg:
 ```
 return queryInterface.createTable('Shops', {
       ...,
+      user_id: {
+        type: Sequelize.INTEGER,
+        references: {
+          model: 'User',
+          key: 'id'
+        },
+        // allowNull: false
+      },
       updated_at: {
         allowNull: false,
         type: Sequelize.DATE
