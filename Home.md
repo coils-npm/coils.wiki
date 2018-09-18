@@ -10,12 +10,12 @@ $ npm i
 ```
 db default use `sqlite`, more db support look [here](http://docs.sequelizejs.com/manual/installation/getting-started)
 
-### 启动项目
+### Run Project
 ```
 $ node start.js
 ```
 
-### 进入控制台
+### Go to Console
 ```
 coils console
 ```
