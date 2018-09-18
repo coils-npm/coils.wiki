@@ -10,6 +10,16 @@ $ npm i
 ```
 db default use `sqlite`, more db support look [here](http://docs.sequelizejs.com/manual/installation/getting-started)
 
+create db (`sqlite skip it`)
+```
+$ coils db:create [--env production]
+```
+
+migrate (create table)
+```
+coils db:migrate
+```
+
 ### Run Project
 ```
 $ node start.js
