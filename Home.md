@@ -7,6 +7,15 @@ $ npm install coils -g
 $ coils new Hello -d mysql
 $ cd hello
 $ npm i
-$ node start.js
 ```
 db default use `sqlite`, more db support look [here](http://docs.sequelizejs.com/manual/installation/getting-started)
+
+### 启动项目
+```
+$ node start.js
+```
+
+### 进入控制台
+```
+coils console
+```
