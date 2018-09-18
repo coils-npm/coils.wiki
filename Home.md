@@ -17,5 +17,5 @@ $ node start.js
 
 ### Go to Console
 ```
-coils console
+$ coils console
 ```
