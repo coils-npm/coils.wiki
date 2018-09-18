@@ -1,15 +1,3 @@
-### Install
-```
-$ npm install coils -g
-```
-### New Application Named `Hello`
-```
-$ coils new Hello -d mysql
-$ cd hello
-$ npm i
-$ node start.js
-```
-
 ## Abount DB 
 - config db in `config/database.json`
 - create db
@@ -21,30 +9,30 @@ $ coils db:create [--env production]
 $ coils db:drop [--env production]
 ```
 
-### generate
+### Generate
 ```
 coils generate model User username:string,email:string
 coils generate controller api/v1/Users [index|show|update|delete]
 coils generate seed User
 ```
 
-### destroy
+### Destroy
 ```
 coils destroy controller api/v1/Users
 ```
 
-### migrate
+### Migrate
 ```
 coils db:migrate
 ```
 
-### rollback
+### Rollback
 ```
 coils db:rollback
 coils db:rollback:all
 ```
 
-### seed
+### Seed
 ```
 coils generate seed User
 coils db:seed
