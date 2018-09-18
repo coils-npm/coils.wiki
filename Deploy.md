@@ -71,6 +71,7 @@ server {
     	proxy_read_timeout 240s;
     }
 }
+from [here](http://pm2.keymetrics.io/docs/tutorials/pm2-nginx-production-setup)
 ```
 3. create `pm2.config.json`
 ```
@@ -98,6 +99,7 @@ server {
   ]
 }
 ```
+more pm2 info look [here](http://pm2.keymetrics.io/docs/usage/quick-start/)
 部署
 ```
 $ [npx] shipit staging deploy
