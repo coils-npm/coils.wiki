@@ -71,3 +71,9 @@ create `pm2.config.json`
   ]
 }
 ```
+
+部署
+```
+$ [npx] shipit staging deploy
+$ [npx] shipit staging pm2:start
+```
