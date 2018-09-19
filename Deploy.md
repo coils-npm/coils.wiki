@@ -2,6 +2,7 @@
 ```
 $ npm install --save-dev shipit-cli
 $ npm install --save-dev shipit-deploy
+$ npm install --save-dev shipit-shared
 ```
 
 1. Create a `shipitfile.js` at the root of your project
@@ -10,12 +11,21 @@ $ npm install --save-dev shipit-deploy
 module.exports = shipit => {
 	// Load shipit-deploy tasks
 	require('shipit-deploy')(shipit)
-	
+	require('shipit-shared')(shipit);
+
 	shipit.initConfig({
 		default: {
 			deployTo: '/mnt/www/app-name',
 			repositoryUrl: 'https://github.com/user/super-project.git',
 			keepReleases: 8,
+                        shared: {
+				overwrite: true,
+				dirs: ['logs', 'node_modules'],
+				files: [
+					'config/env.json',
+					'config/database.json'
+				],
+			}
 		},
 		staging: {
 			servers: 'deploy@staging.super-project.com',
@@ -32,6 +42,15 @@ module.exports = shipit => {
 			branch: 'master'
 		}
 	})
+        
+        // 监听部署事件，在部署中不同生命周期中插入任务
+	shipit.on('deploy', function () {
+	  shipit.on('published', async function () {
+			await shipit.remote('npm install', { cwd: `${shipit.config.deployTo}/current`})
+	                // await shipit.start('pm2:start');
+	  })
+	})
+
 	// shipit staging pm2:start
 	shipit.task('pm2:start', function() {
 		console.log('======= - pm2 start - =======')
