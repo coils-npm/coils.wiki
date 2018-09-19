@@ -23,7 +23,8 @@ module.exports = shipit => {
 				dirs: ['logs', 'node_modules'],
 				files: [
 					'config/env.json',
-					'config/database.json'
+					'config/database.json',
+                                        'pm2.config.json'
 				],
 			}
 		},
