@@ -48,7 +48,7 @@ module.exports = shipit => {
         // 监听部署事件，在部署中不同生命周期中插入任务
 	shipit.on('deploy', function () {
 	  shipit.on('published', async function () {
-			await shipit.remote('npm install', { cwd: `${shipit.config.deployTo}/current`})
+			await shipit.remote('npm install --production', { cwd: `${shipit.config.deployTo}/current`})
 	                // await shipit.start('pm2:start');
 	  })
 	})
