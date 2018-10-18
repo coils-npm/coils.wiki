@@ -18,7 +18,7 @@ module.exports = shipit => {
 			deployTo: '/mnt/www/app-name',
 			repositoryUrl: 'https://github.com/user/super-project.git',
 			keepReleases: 8,
-                        ignores: ['.git', 'node_modules', 'log', 'test', 'config/database.json', 'config/env.json'],
+                        ignores: ['.git', 'node_modules', 'logs', 'test', 'config/database.json', 'config/env.json'],
                         shared: {
 				overwrite: true,
 				dirs: ['logs', 'node_modules'],
